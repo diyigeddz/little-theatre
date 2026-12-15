@@ -1,0 +1,13 @@
+{
+  "display_name": "小剧场 · 原位折叠",
+  "loading_order": -1000,
+  "requires": [],
+  "optional": [],
+  "js": "index.js?v=040",
+  "css": "style.css?v=040",
+  "author": "Dio & you",
+  "version": "0.4.0",
+  "auto_update": false,
+  "generate_interceptor": "littleTheatreGuard",
+  "homePage": "https://github.com/diyigeddz/little-theatre"
+}
