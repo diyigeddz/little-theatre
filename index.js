@@ -343,6 +343,44 @@ globalThis.littleTheatreGuard = async (prompt, _size, abort, type) => {
     } catch (error) { abort(true); notify(error.message, 'warning'); }
     finally { unsafeTail = false; requestRender(); }
 };
+function mountSettings(settings) {
+    const box = e('div', 'sc-settings extension_container');
+    const drawer = e('div', 'inline-drawer');
+    const header = e('div', 'inline-drawer-toggle inline-drawer-header');
+    header.setAttribute('role', 'button');
+    header.tabIndex = 0;
+    header.setAttribute('aria-controls', 'sc-settings-body');
+    const icon = e('div', 'inline-drawer-icon fa-solid fa-circle-chevron-down down');
+    icon.setAttribute('aria-hidden', 'true');
+    header.append(e('b', '', '小剧场 · 原位折叠'), icon);
+    const body = e('div', 'inline-drawer-content');
+    body.id = 'sc-settings-body';
+    body.append(e('p', 'sc-muted', 'v0.4.1 · 点往期查找旧场，点本场标题回看全部楼层。长按往期标题可改名。'),
+        button('导出聊天备份', downloadBackup));
+
+    function setOpen(open) {
+        header.setAttribute('aria-expanded', String(open));
+        body.hidden = !open;
+        body.style.display = open ? 'block' : 'none';
+        icon.className = 'inline-drawer-icon fa-solid fa-circle-chevron-' + (open ? 'up up' : 'down down');
+    }
+    // Keep the native theme classes without triggering a second delegated toggle.
+    header.addEventListener('click', event => {
+        event.stopImmediatePropagation();
+        setOpen(body.hidden);
+    });
+    header.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!event.repeat) setOpen(body.hidden);
+    });
+    setOpen(false);
+    drawer.append(header, body);
+    box.append(drawer);
+    settings.append(box);
+}
+
 function init() {
     if (initialized) return; initialized = true;
     const c = context(), events = types();
@@ -386,19 +424,7 @@ function init() {
     }, true);
     document.addEventListener('keydown', ev => { if (busy && !ev.target.closest('.sc-saving')) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
     const settings = document.querySelector('#extensions_settings2') || document.querySelector('#extensions_settings');
-    if (settings) {
-        const box = e('details', 'sc-settings extension_container');
-        const header = e('summary', 'inline-drawer-header');
-        const icon = e('i', 'inline-drawer-icon fa-solid fa-circle-chevron-down down');
-        icon.setAttribute('aria-hidden','true');
-        header.append(e('b', '', '小剧场 · 原位折叠'), icon);
-        box.addEventListener('toggle',()=>{
-            icon.className = 'inline-drawer-icon fa-solid fa-circle-chevron-' + (box.open ? 'up up' : 'down down');
-        });
-        box.append(header, e('p','sc-muted','v0.4.0 · 点往期查找旧场，点本场标题回看全部楼层。长按往期标题可改名。'),
-            button('导出聊天备份', downloadBackup));
-        settings.append(box);
-    }
+    if (settings) mountSettings(settings);
     onChat();
 }
 const ready = types().APP_READY || types().APP_INITIALIZED;

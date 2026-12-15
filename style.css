@@ -33,8 +33,24 @@
 .sc-saving .sc-button { margin:5px; }
 @media (max-width:600px) { .sc-dialog { width:96vw; padding:15px; max-height:92dvh; } .sc-toolbar { gap:6px; padding:5px; } }
 
-.sc-settings > summary {display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;}
-.sc-settings > summary::-webkit-details-marker {display:none;}
+/* Use the same drawer selectors as the theme. Supply a low-specificity fallback. */
+:where(.sc-settings .inline-drawer-toggle.inline-drawer-header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--SmartThemeBorderColor, currentColor);
+    border-radius: 10px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+.sc-settings .inline-drawer-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.sc-settings #sc-settings-body {
+    box-sizing: border-box;
+    padding: 6px 8px 16px;
+}
+.sc-settings #sc-settings-body[hidden] { display: none !important; }
+.sc-settings #sc-settings-body .sc-muted { margin: 4px 0 10px; }
+.sc-settings #sc-settings-body .sc-button { display: block; margin: 0; }
 #chat.sc-managed-chat > #show_more_messages {display:none!important;}
 #chat > .sc-load-earlier {flex:none;align-self:center;margin:6px auto;min-height:36px;}
 #scene-container-toolbar {flex-wrap:nowrap;min-width:0;gap:6px;}
