@@ -236,18 +236,22 @@ function renderToolbar() {
     toolbar.hidden = !!c.groupId || c.characterId === undefined;
     toolbar.replaceChildren();
     const state = stateOf(c.chatMetadata);
+    toolbar.classList.toggle('sc-compact', Boolean(state));
     if (!state) {
         toolbar.append(button(c.chatMetadata[LEGACY] ? '转换旧版小剧场' : '开启小剧场', async () => {
             await commit({ type: c.chatMetadata[LEGACY] ? 'migrate' : 'enable' });
-            notify('已开启。聊完点「收起，下一场」，旧内容会收进往期。');
+            notify('已开启。聊完点「下一场」，旧内容会收进往期。');
         }, 'sc-primary'), e('span', 'sc-toolbar-hint', '同一聊天，一直往下玩'));
         return;
     }
-    const next = button('收起，下一场', () => commit({ type: 'next' }), 'sc-primary');
+    const next = button('下一场', () => commit({ type: 'next' }), 'sc-primary');
     next.title = '收起当前场，直接在下面开始新场';
+    next.setAttribute('aria-label', '下一场，收起当前场并开始新场');
     const scene = state.scenes[state.activeId];
     const count = state.order.filter(id => id !== state.activeId && state.scenes[id]?.messageCount).length;
-    const history = button('▸ 往期 · ' + count + ' 场', () => openHistory(false), 'sc-history-bar');
+    const history = button('往期 ', () => openHistory(false), 'sc-history-bar');
+    history.append(e('span', 'sc-count', String(count)));
+    history.setAttribute('aria-label', '查看往期，共 ' + count + ' 场');
     history.setAttribute('aria-haspopup', 'dialog');
     toolbar.append(next, history);
     if (scene?.messageCount) {
@@ -355,7 +359,7 @@ function mountSettings(settings) {
     header.append(e('b', '', '小剧场 · 原位折叠'), icon);
     const body = e('div', 'inline-drawer-content');
     body.id = 'sc-settings-body';
-    body.append(e('p', 'sc-muted', 'v0.4.1 · 点往期查找旧场，点本场标题回看全部楼层。长按往期标题可改名。'),
+    body.append(e('p', 'sc-muted', 'v0.4.2 · 点往期查找旧场，点本场标题回看全部楼层。长按往期标题可改名。'),
         button('导出聊天备份', downloadBackup));
 
     function setOpen(open) {

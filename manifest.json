@@ -3,10 +3,10 @@
   "loading_order": -1000,
   "requires": [],
   "optional": [],
-  "js": "index.js?v=041",
-  "css": "style.css?v=041",
+  "js": "index.js?v=042",
+  "css": "style.css?v=042",
   "author": "Dio & you",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "auto_update": false,
   "generate_interceptor": "littleTheatreGuard",
   "homePage": "https://github.com/diyigeddz/little-theatre"

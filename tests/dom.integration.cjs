@@ -63,14 +63,14 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  assert.equal(settingsBody.hidden,true);
  const show=async()=>{document.querySelector('.sc-history-bar').click();await delay(0)};
  const resumeFirst=async()=>{await show();await click('继续',document.querySelector('.lt-h-row'));await done()};
- await click('收起，下一场');await done();
+ await click('下一场');await done();
  assert.equal(document.querySelector('.sc-dialog'),null); // no setup form
  assert.equal(c.chat[0].mes,'A-OLD-SECRET');assert.equal(c.chat[0].is_system,true);
  assert.equal(document.querySelectorAll('#chat > .sc-card').length,0);
  assert.equal(document.querySelectorAll('#chat > .sc-archived-node').length,2);
  assert.equal(document.querySelectorAll('#chat > .mes').length,c.chat.length); // native nodes not removed
  assert.equal(c.extensionPrompts['1_memory'].value,'');
- assert.equal(document.querySelector('.sc-history-bar').textContent,'▸ 往期 · 1 场');
+ assert.equal(document.querySelector('.sc-history-bar').textContent,'往期 1');
  const stateBefore=JSON.stringify(c.chatMetadata),chatBefore=JSON.stringify(c.chat);
  await show();
  document.querySelector('.lt-h-entry').click();await delay(0);
@@ -82,7 +82,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  for(let i=0;i<6;i++){
   await resumeFirst();
   assert.equal(c.chatMetadata[key].order.length,1);
-  await click('收起，下一场');await done();
+  await click('下一场');await done();
   assert.equal(c.chatMetadata[key].scenes[c.chatMetadata[key].activeId].title,'剧场2');
   assert.equal(c.chat.length,3);
   assert.equal(server[0].chat_metadata[key].order.length,2);
@@ -113,10 +113,10 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  c.extensionSettings.vectors.enabled_chats=true;aborted=false;await global.littleTheatreGuard([],1000,()=>aborted=true,'normal');assert.equal(aborted,true);c.extensionSettings.vectors.enabled_chats=false;
  const err=console.error;console.error=(...args)=>{if(args[0]==='[Scene Container]'&&String(args[1]?.message).includes('HTTP 500'))return;err(...args)};
  reject=true;const previous=JSON.stringify(c.chat),prevMeta=JSON.stringify(c.chatMetadata);
- await click('收起，下一场');await until(()=>notices.some(x=>x[1].includes('HTTP 500')));
+ await click('下一场');await until(()=>notices.some(x=>x[1].includes('HTTP 500')));
  assert.equal(JSON.stringify(c.chat),previous);assert.equal(JSON.stringify(c.chatMetadata),prevMeta);reject=false;
  console.log('PASS recall conflict abort; rejected save leaves native messages and index intact');
- loseReply=true;await click('收起，下一场');await done();assert.notEqual(c.chatMetadata[key].activeId,aId);
+ loseReply=true;await click('下一场');await done();assert.notEqual(c.chatMetadata[key].activeId,aId);
  console.log('PASS lost save response recovered with persisted revision');
  // Old unmounted scene still reachable using history, without any original chat node removal.
  document.querySelectorAll('#chat > .mes').forEach((node,i)=>{if(i<2)node.remove()});await c.eventSource.emit('MORE_MESSAGES_LOADED');await delay(50);
@@ -156,7 +156,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
  await click('加载本场更早消息');
  await delay(50);
  assert.equal(document.querySelectorAll('#chat > .mes').length,10);
- await click('收起，下一场');await done();
+ await click('下一场');await done();
  await show();
  const search=document.querySelector('#lt-history-dialog input');
  search.value='楼层21';

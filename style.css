@@ -55,12 +55,97 @@
 #chat > .sc-load-earlier {flex:none;align-self:center;margin:6px auto;min-height:36px;}
 #scene-container-toolbar {flex-wrap:nowrap;min-width:0;gap:6px;}
 #scene-container-toolbar .sc-button {flex:none;margin:0;min-height:38px;padding:6px 9px;white-space:nowrap;}
-#scene-container-toolbar .sc-current, #scene-container-toolbar .sc-toolbar-hint {
+#scene-container-toolbar .sc-toolbar-hint {
     min-width:0; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     text-align:left; border:none; background:transparent; padding:4px;
 }
-#scene-container-toolbar .sc-current {text-decoration:underline dotted; text-underline-offset:4px;}
 @media(max-width:350px) { #scene-container-toolbar .sc-button {padding:6px 5px;font-size:12px;} }
+
+/* Keep the enabled toolbar in a single line above the composer. */
+#scene-container-toolbar.sc-compact {
+    box-sizing: border-box;
+    flex: none;
+    gap: 2px;
+    min-height: 32px;
+    padding: 0 3px;
+    border: 0;
+    color: var(--SmartThemeBodyColor, inherit);
+}
+#scene-container-toolbar.sc-compact .sc-button {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.35;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+#scene-container-toolbar.sc-compact .sc-primary {
+    font-weight: 650;
+    color: color-mix(in srgb, currentColor 66%, var(--sc-accent) 34%);
+}
+#scene-container-toolbar.sc-compact .sc-primary::after {
+    content: '→';
+    margin-inline-start: 4px;
+}
+#scene-container-toolbar.sc-compact .sc-history-bar {
+    position: relative;
+    padding-inline-start: 12px;
+}
+#scene-container-toolbar.sc-compact .sc-history-bar::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 30%;
+    height: 40%;
+    width: 1px;
+    background: currentColor;
+    opacity: .23;
+}
+#scene-container-toolbar.sc-compact .sc-count {
+    font-size: .85em;
+    vertical-align: .22em;
+    font-variant-numeric: tabular-nums;
+}
+#scene-container-toolbar.sc-compact .sc-current {
+    flex: 1 1 0;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: right;
+    padding-inline-end: 20px;
+    opacity: .86;
+}
+#scene-container-toolbar.sc-compact .sc-current::after {
+    content: '';
+    position: absolute;
+    right: 6px;
+    top: calc(50% - 4px);
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+}
+#scene-container-toolbar.sc-compact .sc-button:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -2px;
+}
+#scene-container-toolbar.sc-compact .sc-button:active { opacity: .62; }
+@media (hover: hover) {
+    #scene-container-toolbar.sc-compact .sc-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 350px) {
+    #scene-container-toolbar.sc-compact .sc-button { padding-inline-start: 6px; font-size: 12px; }
+}
 
 /* The directory uses the current Tavern theme and its own scroll container. */
 #lt-history-dialog {
