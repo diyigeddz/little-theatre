@@ -359,7 +359,7 @@ function mountSettings(settings) {
     header.append(e('b', '', '小剧场 · 原位折叠'), icon);
     const body = e('div', 'inline-drawer-content');
     body.id = 'sc-settings-body';
-    body.append(e('p', 'sc-muted', 'v0.4.2 · 点往期查找旧场，点本场标题回看全部楼层。长按往期标题可改名。'),
+    body.append(e('p', 'sc-muted', 'v0.4.3 · 点往期查找旧场，点本场标题回看全部楼层。长按往期标题可改名。'),
         button('导出聊天备份', downloadBackup));
 
     function setOpen(open) {

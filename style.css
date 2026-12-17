@@ -61,13 +61,13 @@
 }
 @media(max-width:350px) { #scene-container-toolbar .sc-button {padding:6px 5px;font-size:12px;} }
 
-/* Keep the enabled toolbar in a single line above the composer. */
+/* Two compact pills and an unboxed title, in the original order. */
 #scene-container-toolbar.sc-compact {
     box-sizing: border-box;
     flex: none;
-    gap: 2px;
-    min-height: 32px;
-    padding: 0 3px;
+    gap: 7px;
+    min-height: 36px;
+    padding: 2px 4px;
     border: 0;
     color: var(--SmartThemeBodyColor, inherit);
 }
@@ -89,29 +89,28 @@
 }
 #scene-container-toolbar.sc-compact .sc-primary {
     font-weight: 650;
-    color: color-mix(in srgb, currentColor 66%, var(--sc-accent) 34%);
 }
 #scene-container-toolbar.sc-compact .sc-primary::after {
     content: '→';
     margin-inline-start: 4px;
 }
-#scene-container-toolbar.sc-compact .sc-history-bar {
-    position: relative;
-    padding-inline-start: 12px;
+#scene-container-toolbar.sc-compact :is(.sc-primary, .sc-history-bar) {
+    flex: 0 0 auto;
+    padding: 0 12px;
+    border: 1px solid var(--sc-line);
+    border-radius: 999px;
+    color: inherit;
+    background: rgba(186, 148, 177, .12);
+    background: color-mix(in srgb, var(--sc-accent) 18%, transparent);
 }
-#scene-container-toolbar.sc-compact .sc-history-bar::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0;
-    top: 30%;
-    height: 40%;
-    width: 1px;
-    background: currentColor;
-    opacity: .23;
+#scene-container-toolbar.sc-compact .sc-primary {
+    background: rgba(186, 148, 177, .28);
+    background: color-mix(in srgb, var(--sc-accent) 40%, transparent);
+    border-color: color-mix(in srgb, var(--sc-accent) 55%, transparent);
 }
 #scene-container-toolbar.sc-compact .sc-count {
-    font-size: .85em;
-    vertical-align: .22em;
+    font-size: .92em;
+    margin-inline-start: 2px;
     font-variant-numeric: tabular-nums;
 }
 #scene-container-toolbar.sc-compact .sc-current {
@@ -141,10 +140,13 @@
 }
 #scene-container-toolbar.sc-compact .sc-button:active { opacity: .62; }
 @media (hover: hover) {
-    #scene-container-toolbar.sc-compact .sc-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+    #scene-container-toolbar.sc-compact .sc-current:hover { text-decoration: underline; text-underline-offset: 3px; }
+    #scene-container-toolbar.sc-compact :is(.sc-primary, .sc-history-bar):hover { border-color: currentColor; }
 }
 @media (max-width: 350px) {
-    #scene-container-toolbar.sc-compact .sc-button { padding-inline-start: 6px; font-size: 12px; }
+    #scene-container-toolbar.sc-compact { gap: 5px; padding-inline: 2px; }
+    #scene-container-toolbar.sc-compact .sc-button { padding-inline-start: 4px; font-size: 12px; }
+    #scene-container-toolbar.sc-compact :is(.sc-primary, .sc-history-bar) { padding-inline: 8px; }
 }
 
 /* The directory uses the current Tavern theme and its own scroll container. */
